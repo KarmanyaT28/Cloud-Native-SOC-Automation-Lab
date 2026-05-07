@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: soc-ioc-enrichment-cronjob
+  labels:
+    app: soc-ioc-enrichment
+    project: cloud-native-soc-automation-lab
+spec:
+  schedule: "0 2 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: soc-ioc-enrichment
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: soc-ioc-enrichment
+              image: soc-ioc-enrichment:latest
+              imagePullPolicy: Never
+              command: ["./scripts/run.sh"]

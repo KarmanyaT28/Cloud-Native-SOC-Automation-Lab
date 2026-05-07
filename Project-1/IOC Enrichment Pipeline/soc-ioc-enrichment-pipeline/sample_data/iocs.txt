@@ -1,0 +1,7 @@
+8.8.8.8
+1.1.1.1
+45.155.205.233
+malicious-example.com
+example.org
+44d88612fea8a8f36de82e1278abb02f
+e99a18c428cb38d5f260853678922e03

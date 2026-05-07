@@ -1,0 +1,41 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out SOC IOC Enrichment Pipeline...'
+            }
+        }
+
+        stage('Run IOC Pipeline') {
+            steps {
+                sh 'chmod +x scripts/run.sh'
+                sh './scripts/run.sh'
+            }
+        }
+
+        stage('Verify Output Database') {
+            steps {
+                sh 'test -f output/ioc_results.db'
+                echo 'IOC enrichment database created successfully.'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t soc-ioc-enrichment:latest -f docker/Dockerfile .'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SOC IOC Enrichment Pipeline completed successfully.'
+        }
+
+        failure {
+            echo 'Pipeline failed. Review logs for error details.'
+        }
+    }
+}
